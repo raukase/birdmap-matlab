@@ -52,11 +52,11 @@ more than 5 a gradient from dark to light. Further options: `Reverse=true`,
 - **Oceania:** `lorikeet`, `gouldian`, `fairywren`, `hihi`, `kaka`
 
 All palettes with their photos and hex values:
-[birdmap_palettes.pdf](docs/birdmap_palettes.pdf).
+[birdmap_palettes.pdf](https://github.com/raukase/birdmap-matlab/blob/main/docs/birdmap_palettes.pdf).
 Full names, how the colours were measured, adding your own bird and photo
-credits: [docs/DETAILS.md](docs/DETAILS.md).
+credits: [GitHub repository](https://github.com/raukase/birdmap-matlab).
 
 ## Licence
 
-Code: MIT, see [LICENSE](LICENSE). The photos keep their own Creative Commons
-licences, listed in [docs/DETAILS.md](docs/DETAILS.md#photo-credits).
+Code: MIT, see [LICENSE](https://github.com/raukase/birdmap-matlab/blob/main/LICENSE). The photos keep their own Creative Commons
+licences, listed in the [photo credits](https://github.com/raukase/birdmap-matlab#photo-credits).

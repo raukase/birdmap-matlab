@@ -1,8 +1,98 @@
-# birdmap – details
+# birdmap – colour palettes for MATLAB
 
-Everything that does not fit in the short [README](../README.md): the full
-bird list, how the colours were measured, how to add a bird, and the photo
-credits.
+Every palette is taken from the plumage of a real bird.
+
+I came across the R package [birdcolors](https://cran.r-project.org/web/packages/birdcolors/index.html)
+that does this and liked the idea a lot – you pick a
+bird you like, and your plots get its colours. On top of that you could filter the
+birds by continent. I couldn't find anything like it for MATLAB, so here it is.
+
+It's one file, `birdmap.m` – the colours are in there too. No toolbox needed,
+nothing to install.
+
+![Lilac-breasted roller with its palette and a scatter plot in its colours](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/hero.png)
+
+## Install
+
+Any of these works:
+
+- In MATLAB, open **Add-Ons → Get Add-Ons**, search for *birdmap* and click
+  *Add*.
+- Download `birdmap-<version>.mltbx` from the
+  [Releases](https://github.com/raukase/birdmap-matlab/releases) page and
+  double-click it in MATLAB.
+- Or just copy `birdmap.m` somewhere on your MATLAB path – it's the only file
+  you need.
+
+## Quick start
+
+```matlab
+colororder(birdmap("gouldian"))           % bar and line colours
+colormap(birdmap("pheasant", 256))        % smooth colormap for surf/imagesc
+birdmap()                                 % list all birds with their short names
+birdmap(Continent="Africa")               % only the birds from Africa
+```
+
+Every bird has a short name (`"tit"`, `"toucan"`, `"kaka"`, …) so you don't
+have to type "Southern carmine bee-eater" each time. Where a bird has a common
+nickname, that's the short name – the Indian peafowl is just `"peacock"`. The
+full name works as well.
+
+`birdmap_examples.m` has two examples each for bar charts, contour plots,
+colormaps and line plots. Running it is probably the fastest way to see what's
+in here.
+
+## How it works
+
+Every bird has **5 key colours**, sorted from the most dominant one (usually the
+colour that covers most of the bird) to the least.
+
+| Call | Returns | Good for |
+|---|---|---|
+| `birdmap("tit")` | the 5 key colours | bars, lines, categories |
+| `birdmap("tit", 3)` | the 3 most dominant key colours | same, when you have fewer series |
+| `birdmap("tit", 256)` | a smooth map from dark to light | `colormap` for `surf`, `imagesc`, `contourf` |
+| `birdmap("tit", 8)` | 8 steps of that map | contour plots with a few levels |
+
+The rule is simple: up to 5 colours you get the real key colours, more than 5
+and you get the interpolated gradient. A gradient makes sense for data with an
+order (heights, temperatures, levels), not for separate categories – that's
+why bars and lines use the key colours.
+
+Names don't care about case, spaces, hyphens or underscores, so `"tit"`,
+`"Great tit"`, `"great_tit"` and `"GreatTit"` all give you the same bird.
+
+### Lines on a white background
+
+Some birds have very light colours – the white bib of the toucan, the pale
+lemon yellow of the goldfinch. They look great in a bar chart but almost
+disappear as a thin line on a white axes. `Background` drops those for you:
+
+```matlab
+colororder(birdmap("toucan", Background="white"))   % 4 colours, no white
+```
+
+It uses the contrast ratio from the WCAG guidelines. The default minimum is 1.5,
+which only removes the colours that are really hard to see; change it with
+`MinContrast` if you want to be stricter. `Background="black"` works too, for
+dark themes.
+
+![Line plots](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/lines.png)
+
+One gotcha: call `colororder` *after* `plot`, or use `hold on` first.
+`plot` without `hold on` resets the axes, including the colour order.
+
+### Other options
+
+- `Reverse=true` flips the order, e.g. a light-to-dark colormap.
+- `[C, info] = birdmap("tit")` also gives you the colour names, hex codes and
+  the photo credit.
+
+## Contour plots and colormaps
+
+![Contour plots](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/contour.png)
+
+![Colormaps](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/colormap.png)
 
 ## The birds
 
@@ -35,9 +125,9 @@ bird's native range, so the great tit shows up in Europe, Asia and Africa.
 | `kaka` | New Zealand kākā | *Nestor meridionalis* | Oceania |
 
 All palettes with the photo they come from, the colour names and hex/RGB values
-are in [birdmap_palettes.pdf](birdmap_palettes.pdf).
+are in [docs/birdmap_palettes.pdf](https://github.com/raukase/birdmap-matlab/blob/main/docs/birdmap_palettes.pdf).
 
-## A few honest notes
+A few honest notes:
 
 - Not every palette is great for every job. The northern cardinal is mostly
   shades of red, so it's nice for a colormap but not for six bar series. For
@@ -112,14 +202,15 @@ MATLAB R2021a or newer (for the `Name=value` syntax). Tested with R2022b.
 ## Folder layout
 
 ```
+.github/README.md       this README (GitHub shows it)
+README.md               short version for File Exchange
 birdmap.m               the function, with all birds in its BIRDS section
 birdmap_examples.m      examples for bars, contours, colormaps, lines
 docs/
   birdmap_palettes.pdf  all palettes with photos and colour values
-  DETAILS.md            this file
   make_docs.py          builds the PDF from the birds in birdmap.m
   photos/               the source photos, named <Short>.jpg
-  examples/             the images in the README (hero.png is made by make_docs.py)
+  examples/             the images in this README (hero.png is made by make_docs.py)
 dev/
   sample_colors.py      measures the colours in the photos (helper)
   build_toolbox.m       packages the .mltbx for a release
@@ -175,6 +266,6 @@ Thanks to all of these photographers for sharing their work.
 
 ## Licence
 
-The code is MIT licensed, see [LICENSE](../LICENSE) – do whatever you like with it.
+The code is MIT licensed, see [LICENSE](https://github.com/raukase/birdmap-matlab/blob/main/LICENSE) – do whatever you like with it.
 The photos are not part of that: each one keeps its own Creative Commons licence
 listed above.
