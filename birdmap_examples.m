@@ -25,7 +25,8 @@ C = birdmap("gouldian", numel(b));      % the 4 most dominant colours
 for k = 1:numel(b)
     b(k).FaceColor = C(k, :);
 end
-legend("Series " + (1:numel(b)), 'Location', 'northwest')
+ylim([0 9])                             % room for the legend
+legend("Series " + (1:numel(b)), 'Location', 'northwest', 'NumColumns', 2)
 xticklabels(["Test A", "Test B", "Test C"])
 title('Grouped  -  Gouldian finch')
 
@@ -33,7 +34,8 @@ title('Grouped  -  Gouldian finch')
 nexttile
 bar(data, 'stacked');
 colororder(gca, birdmap("bunting"));
-legend("Series " + (1:size(data, 2)), 'Location', 'northwest')
+xlim([0.4 3.6]); ylim([0 25])
+legend("Series " + (1:size(data, 2)), 'Location', 'northwest', 'NumColumns', 2)
 xticklabels(["Test A", "Test B", "Test C"])
 title('Stacked  -  Painted bunting')
 
