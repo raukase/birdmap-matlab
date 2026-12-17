@@ -34,7 +34,7 @@ end
 % ---- project file --------------------------------------------------------
 prj   = fullfile(build, "birdmap.prj");
 mltbx = fullfile(build, "birdmap-" + version + ".mltbx");
-shot  = fullfile(repo, "docs", "examples", "hero.png");
+shot  = fullfile(repo, "docs", "examples", "cover.png");
 
 summary = "Colour palettes from the plumage of real birds, for colororder and colormap.";
 description = "birdmap gives you colour palettes taken from the plumage of " + ...

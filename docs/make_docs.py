@@ -5,6 +5,7 @@ changing or removing a bird there, rebuild the PDF:
 
     python docs/make_docs.py
 """
+import colorsys
 import re
 from datetime import date
 from pathlib import Path
@@ -16,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.colors import ListedColormap
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Rectangle, Wedge
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -223,11 +224,53 @@ def hero(birds, out=HERE / "examples" / "hero.png"):
     print(f"Written: {out}")
 
 
+def _vivid(h):
+    _, s, v = colorsys.rgb_to_hsv(*hex2rgb(h))
+    return s * v
+
+
+def cover(birds, out=HERE / "examples" / "cover.png"):
+    """Toolbox image: every bird is one feather of a fan, its colours as rings.
+
+    The most vivid colour of each bird sits outside and decides the bird's place
+    in the fan, so the outer edge runs through the hues like a rainbow.
+    """
+    def rings(b):
+        return sorted(b["Hex"], key=_vivid, reverse=True)
+
+    def hue(b):
+        return (colorsys.rgb_to_hsv(*hex2rgb(rings(b)[0]))[0] + 0.08) % 1.0
+
+    birds = sorted(birds, key=hue)
+    fig = plt.figure(figsize=(8, 6), dpi=150)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-1.15, 1.15); ax.set_ylim(-0.52, 1.12)
+    ax.set_aspect("equal"); ax.set_axis_off()
+    start, end, gap = 8, 172, 0.9          # fan angles in degrees
+    step = (end - start) / len(birds)
+    r_in, r_out = 0.22, 1.02
+    ring = (r_out - r_in) / 5
+    for i, b in enumerate(birds):
+        a0 = end - (i + 1) * step + gap / 2
+        a1 = end - i * step - gap / 2
+        for k, h in enumerate(rings(b)):
+            ax.add_patch(Wedge((0, 0), r_out - k * ring, a0, a1, width=ring - 0.012,
+                               facecolor=hex2rgb(h), edgecolor="none"))
+    ax.text(0, -0.17, "birdmap", ha="center", va="center", fontsize=40,
+            weight="bold", color="#222")
+    ax.text(0, -0.36, "colour palettes from bird plumage for MATLAB", ha="center",
+            va="center", fontsize=13, color="#666")
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    print(f"Written: {out}")
+
+
 def main():
     birds = read_birds()
     for b in birds:
         assert len(b["Hex"]) == len(b["Labels"]) == 5, b["Name"]
     hero(birds)
+    cover(birds)
     tmp = PDF.with_suffix(".tmp.pdf")
     with PdfPages(tmp) as pdf:
         overview(pdf, birds)
