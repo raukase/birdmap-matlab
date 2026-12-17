@@ -12,9 +12,19 @@ nothing to install.
 
 ![Lilac-breasted roller with its palette and a scatter plot in its colours](docs/examples/hero.png)
 
-## Quick start
+## Install
 
-Put `birdmap.m` somewhere on your MATLAB path, then:
+Any of these works:
+
+- In MATLAB, open **Add-Ons → Get Add-Ons**, search for *birdmap* and click
+  *Add*.
+- Download `birdmap-<version>.mltbx` from the
+  [Releases](https://github.com/raukase/birdmap-matlab/releases) page and
+  double-click it in MATLAB.
+- Or just copy `birdmap.m` somewhere on your MATLAB path – it's the only file
+  you need.
+
+## Quick start
 
 ```matlab
 colororder(birdmap("gouldian"))           % bar and line colours
@@ -201,7 +211,19 @@ docs/
   examples/             the images in this README (hero.png is made by make_docs.py)
 dev/
   sample_colors.py      measures the colours in the photos (helper)
+  build_toolbox.m       packages the .mltbx for a release
 ```
+
+## Making a release
+
+```matlab
+addpath dev
+build_toolbox("1.1.0")      % -> build/birdmap-1.1.0.mltbx
+```
+
+Then create a GitHub release with the tag `v1.1.0` and attach the `.mltbx`
+right away, before publishing it. File Exchange picks up new releases on its
+own and offers the attached toolbox for download.
 
 ## Photo credits
 

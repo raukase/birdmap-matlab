@@ -3,3 +3,4 @@ __pycache__/
 *.asv
 *.tmp.pdf
 *_new.pdf
+build/
