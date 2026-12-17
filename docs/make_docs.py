@@ -15,6 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Rectangle, Wedge
@@ -262,6 +263,8 @@ def cover(birds, out=HERE / "examples" / "cover.png"):
             va="center", fontsize=13, color="#666")
     fig.savefig(out, facecolor="white")
     plt.close(fig)
+    # plain RGB without alpha channel, some upload forms (File Exchange) prefer that
+    Image.open(out).convert("RGB").save(out, optimize=True)
     print(f"Written: {out}")
 
 
