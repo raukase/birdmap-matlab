@@ -1,8 +1,9 @@
-# birdmap
+# birdmap – colour palettes for MATLAB
 
-Colour palettes for MATLAB, taken from the plumage of real birds.
+Every palette is taken from the plumage of a real bird.
 
-I came across an R package that does this and liked the idea a lot – you pick a
+I came across the R package [birdcolors](https://cran.r-project.org/web/packages/birdcolors/index.html)
+that does this and liked the idea a lot – you pick a
 bird you like, and your plots get its colours. On top of that you could filter the
 birds by continent. I couldn't find anything like it for MATLAB, so here it is.
 
