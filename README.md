@@ -9,7 +9,7 @@ birds by continent. I couldn't find anything like it for MATLAB, so here it is.
 It's one file, `birdmap.m` – the colours are in there too. No toolbox needed,
 nothing to install.
 
-![Bar charts](docs/examples/bars.png)
+![Lilac-breasted roller with its palette and a scatter plot in its colours](docs/examples/hero.png)
 
 ## Quick start
 
@@ -128,6 +128,8 @@ A few honest notes:
 - The gradients are sorted by brightness, but the hue can jump around. If you
   need to read exact values off a colour scale, `parula` is still the safer
   choice. These palettes are more for plots that should look nice.
+- Full disclosure: I vibecoded this together with Claude. I had the idea and
+  steered, Claude wrote most of the code and did the colour measuring.
 
 ## How the colours were picked
 
@@ -195,7 +197,7 @@ docs/
   birdmap_palettes.pdf  all palettes with photos and colour values
   make_docs.py          builds the PDF from the birds in birdmap.m
   photos/               the source photos, named <Short>.jpg
-  examples/             the images in this README
+  examples/             the images in this README (hero.png is made by make_docs.py)
 dev/
   sample_colors.py      measures the colours in the photos (helper)
 ```

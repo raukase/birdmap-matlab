@@ -174,10 +174,60 @@ def bird_page(pdf, b):
     plt.close(fig)
 
 
+# ---- README header image --------------------------------------------------------
+HERO_BIRD = "roller"
+
+
+def hero(birds, out=HERE / "examples" / "hero.png"):
+    """Photo of one bird, its 5 key colours and a scatter plot in those colours."""
+    b = next(x for x in birds if x["Short"] == HERO_BIRD)
+    cols = [hex2rgb(h) for h in b["Hex"]]
+    img = plt.imread(HERE / "photos" / b["Photo"])
+    h, w = img.shape[:2]
+
+    fig = plt.figure(figsize=(12, 4.6), dpi=110)
+    fig.patch.set_facecolor("white")
+    # left: photo, swatches below it
+    ax = fig.add_axes([0.02, 0.27, 0.46, 0.68])
+    ax.imshow(img, aspect="auto")
+    ax.set_axis_off()
+    ax.text(0.015, 0.03, f'{b["Name"]} · {b["Credit"]}', transform=ax.transAxes,
+            fontsize=7, color="white", alpha=0.85)
+    for i, (c, hx, lab) in enumerate(zip(cols, b["Hex"], b["Labels"])):
+        sw = fig.add_axes([0.02 + i * 0.092 + 0.002, 0.06, 0.088, 0.17])
+        sw.add_patch(Rectangle((0, 0.32), 1, 0.68, color=c))
+        sw.text(0.5, 0.16, lab, ha="center", va="center", fontsize=8, color="#333")
+        sw.text(0.5, -0.02, hx, ha="center", va="center", fontsize=7,
+                color="#777", family="monospace")
+        sw.set_xlim(0, 1); sw.set_ylim(-0.1, 1); sw.set_axis_off()
+    # right: scatter plot, one group per key colour
+    rng = np.random.default_rng(7)
+    sc = fig.add_axes([0.56, 0.12, 0.41, 0.79])
+    centres = [(2.0, 6.5), (4.6, 7.6), (3.4, 3.6), (6.6, 4.6), (6.8, 1.9)]
+    for k, ((cx, cy), c) in enumerate(zip(centres, cols)):
+        x = rng.normal(cx, 0.75, 70)
+        y = rng.normal(cy, 0.6, 70) + 0.25 * (x - cx)
+        sc.scatter(x, y, s=34, color=c, alpha=0.85, edgecolor="white", linewidth=0.6,
+                   label=f"group {k + 1}")
+    sc.set_title(f'colororder(birdmap("{b["Short"]}"))', fontsize=11,
+                 family="monospace", color="#333", loc="left")
+    for side in ("top", "right"):
+        sc.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        sc.spines[side].set_color("#999")
+    sc.tick_params(colors="#666", labelsize=8)
+    sc.legend(frameon=False, fontsize=8, loc="upper right", handletextpad=0.2)
+    sc.set_xlim(-0.5, 9.5); sc.set_ylim(-0.5, 10)
+    fig.savefig(out, dpi=110, facecolor="white")
+    plt.close(fig)
+    print(f"Written: {out}")
+
+
 def main():
     birds = read_birds()
     for b in birds:
         assert len(b["Hex"]) == len(b["Labels"]) == 5, b["Name"]
+    hero(birds)
     tmp = PDF.with_suffix(".tmp.pdf")
     with PdfPages(tmp) as pdf:
         overview(pdf, birds)
