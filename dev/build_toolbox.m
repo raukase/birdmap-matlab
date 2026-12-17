@@ -26,7 +26,7 @@ if isfolder(stage)
     rmdir(stage, "s");
 end
 mkdir(stage);
-files = ["birdmap.m" "birdmap_examples.m" "LICENSE" "README.md"];
+files = ["birdmap.m" "birdmap_examples.m" "LICENSE"];
 for f = files
     copyfile(fullfile(repo, f), fullfile(stage, f));
 end
