@@ -5,7 +5,7 @@ Colour palettes taken from the plumage of real birds, for `colororder` and
 dark-to-light map for surfaces and images. One file, no other toolboxes needed.
 Inspired by the R package [birdcolors](https://cran.r-project.org/web/packages/birdcolors/index.html).
 
-![Lilac-breasted roller with its palette and a scatter plot in its colours](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/hero.png)
+![Lilac-breasted roller with its palette and a scatter plot in its colours](docs/examples/hero.png)
 
 ## Installation
 
@@ -47,7 +47,7 @@ bar(data, "stacked")                   % stacked: let colororder do it
 colororder(gca, birdmap("bunting"))
 ```
 
-![Bar charts](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/bars.png)
+![Bar charts](docs/examples/bars.png)
 
 ## Line plots
 
@@ -64,7 +64,7 @@ colororder(gca, birdmap("goldfinch", 3, Background="white"))
 Call `colororder` after `plot`, or use `hold on` first; `plot` without
 `hold on` resets the colour order.
 
-![Line plots](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/lines.png)
+![Line plots](docs/examples/lines.png)
 
 ## Contour plots
 
@@ -79,7 +79,7 @@ colormap(gca, birdmap("fairywren", 8))
 colorbar
 ```
 
-![Contour plots](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/contour.png)
+![Contour plots](docs/examples/contour.png)
 
 ## Colormaps
 
@@ -91,7 +91,7 @@ imagesc(Z), axis image
 colormap(gca, birdmap("roller", 256, Reverse=true))    % light to dark
 ```
 
-![Colormaps](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/colormap.png)
+![Colormaps](docs/examples/colormap.png)
 
 All examples above are in `birdmap_examples.m`.
 
