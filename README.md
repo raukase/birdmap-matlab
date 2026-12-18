@@ -1,4 +1,4 @@
-# birdmap – colour palettes for MATLAB
+# birdmap - colour palettes for MATLAB
 
 Colour palettes taken from the plumage of real birds, for `colororder` and
 `colormap`. 22 birds from all continents, 5 key colours each, plus a smooth
@@ -9,7 +9,7 @@ Inspired by the R package [birdcolors](https://cran.r-project.org/web/packages/b
 
 ## Installation
 
-- **Add-On Explorer:** in MATLAB, *Home → Add-Ons → Get Add-Ons*, search for
+- **Add-On Explorer:** in MATLAB, *Home > Add-Ons > Get Add-Ons*, search for
   *birdmap*, click *Add*.
 - **Toolbox file:** download `birdmap-<version>.mltbx` from
   [Releases](https://github.com/raukase/birdmap-matlab/releases) and open it in MATLAB.
@@ -61,7 +61,7 @@ plot(t, [sqrt(t), log1p(t), t/4], LineWidth=2)
 colororder(gca, birdmap("goldfinch", 3, Background="white"))
 ```
 
-Call `colororder` after `plot`, or use `hold on` first – `plot` without
+Call `colororder` after `plot`, or use `hold on` first; `plot` without
 `hold on` resets the colour order.
 
 ![Line plots](https://raw.githubusercontent.com/raukase/birdmap-matlab/main/docs/examples/lines.png)
@@ -122,9 +122,9 @@ T = birdmap(Continent=name)       % birds of one continent
 
 | Option | Default | |
 |---|---|---|
-| `Continent` | – | Africa, Asia, Europe, North America, South America, Oceania |
+| `Continent` | none | Africa, Asia, Europe, North America, South America, Oceania |
 | `Reverse` | `false` | flip the colour order |
-| `Background` | – | `"white"`, `"black"` or an RGB triplet; drops colours with too little contrast |
+| `Background` | none | `"white"`, `"black"` or an RGB triplet; drops colours with too little contrast |
 | `MinContrast` | `1.5` | minimum contrast ratio for `Background` |
 
 ## Licence
